@@ -10,9 +10,8 @@
 Each product functionality file should contain:
 - **Responsibilities**: What this functionality is accountable for
 - **Standards Applied**: Which supporting functionalities it must comply with (links)
-- **Use Cases**: User scenarios and acceptance criteria
-- **Business Rules**: Domain rules and constraints
-- **Implementation**: Pointers to code (code holds its own documentation for what/why)
+- **Use Cases**: Title, short description, and link to implementation (code documents itself)
+- **Business Rules**: Title, short description, and link to implementation (code documents itself)
 
 ### Supporting Functionality Files
 Each supporting functionality file should contain:
