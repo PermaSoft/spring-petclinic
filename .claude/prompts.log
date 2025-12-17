@@ -48,3 +48,10 @@ All feedback loops are good.
 === 2025-12-17 22:42:36 ===
 Let me rephrase, at the end of answering a prompt, when you changed implemetation or configuration or technical files, you should run build and tests to correct issues, and then commit your answer and the fixes
 
+=== 2025-12-17 22:43:42 ===
+Does a owner can have several pets ?
+
+=== 2025-12-17 23:32:55 ===
+I need a new feature, where by law, owners cannot have pets of the same type. When owner already have pet of same type, it is legal, but no new pet of the same type.
+Can you search all and only needed files to implement this functionnality (external documentation, claude's documentation and tools, for code and code itslef) ? and write it in an featurefile.md
+
