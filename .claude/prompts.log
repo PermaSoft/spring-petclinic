@@ -55,3 +55,11 @@ Does a owner can have several pets ?
 I need a new feature, where by law, owners cannot have pets of the same type. When owner already have pet of same type, it is legal, but no new pet of the same type.
 Can you search all and only needed files to implement this functionnality (external documentation, claude's documentation and tools, for code and code itslef) ? and write it in an featurefile.md
 
+=== 2025-12-17 23:36:53 ===
+Is there anything you want to update before I reset the context and proceed with the plan ?
+
+=== 2025-12-17 23:39:28 ===
+1. no they are working temporary files, their content will update other documentation, code and tests, then disapear.
+2. whatever is efficient for you
+3. you can't change a pet type to a type the owner already has
+

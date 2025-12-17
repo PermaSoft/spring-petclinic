@@ -8,7 +8,8 @@ By law, owners cannot have multiple pets of the same type. Existing duplicates a
 ## Acceptance Criteria
 
 - When adding a new pet, if the owner already has a pet of the selected type, reject with error
-- When editing an existing pet, changing type to one the owner already has is rejected
+- When editing an existing pet, changing type to one the owner already has is rejected (e.g., can't change "cat" to "dog" if owner already has a dog)
+- Editing other fields (name, birth date) of an existing pet with a duplicate type is allowed (grandfather clause)
 - Existing pets with duplicate types remain valid (grandfather clause)
 - Error message: "You already have a {type}. By law, only one pet per type is allowed."
 
