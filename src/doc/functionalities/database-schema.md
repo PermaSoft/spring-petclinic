@@ -74,3 +74,28 @@ for database-managed auto-increment.
 ### Database Profiles
 → [application-mysql.properties](../../main/resources/application-mysql.properties)
 → [application-postgres.properties](../../main/resources/application-postgres.properties)
+
+## Tests
+
+### Schema Integration Tests
+→ [ClinicServiceTests.java](../../test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java) (H2 in-memory with @DataJpaTest)
+
+All repository tests validate schema correctness:
+- Table creation and constraints
+- Foreign key relationships
+- Index effectiveness
+
+### Database-Specific Tests
+→ [MySqlIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testFindAll | MySQL schema with Testcontainers |
+| testOwnerDetails | Full stack with MySQL |
+
+→ [PostgresIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testFindAll | PostgreSQL schema with Docker Compose |
+| testOwnerDetails | Full stack with PostgreSQL |

@@ -61,3 +61,19 @@ Entities implement `Serializable` for:
 
 ### Package Info
 → [model/package-info.java](../../main/java/org/springframework/samples/petclinic/model/package-info.java)
+
+## Tests
+
+### Entity Serialization Tests
+→ [VetTests.java](../../test/java/org/springframework/samples/petclinic/vet/VetTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testSerialization | Vet entity serialization/deserialization |
+
+### Bean Validation Tests
+→ [ValidatorTests.java](../../test/java/org/springframework/samples/petclinic/model/ValidatorTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| shouldNotValidateWhenFirstNameEmpty | Person @NotBlank on firstName |

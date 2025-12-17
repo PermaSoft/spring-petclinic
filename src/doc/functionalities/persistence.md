@@ -53,3 +53,25 @@ Method naming conventions generate queries automatically.
 
 ### Configuration
 → [application.properties](../../main/resources/application.properties)
+
+## Tests
+
+### Repository Integration Tests
+→ [ClinicServiceTests.java](../../test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| shouldFindOwnersByLastName | Owner query by name prefix |
+| shouldFindSingleOwnerWithPet | Eager fetch of pets/types |
+| shouldInsertOwner | Owner persistence |
+| shouldUpdateOwner | Owner update |
+| shouldFindAllPetTypes | PetType repository query |
+| shouldInsertPetIntoDatabaseAndGenerateId | Pet persistence with ID generation |
+| shouldUpdatePetName | Pet update |
+| shouldFindVets | Vet with specialties fetch |
+| shouldAddNewVisitForPet | Visit cascade persistence |
+| shouldFindVisitsByPetId | Visit retrieval via Pet |
+
+### Database Integration Tests
+→ [MySqlIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java) (MySQL with Testcontainers)
+→ [PostgresIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java) (PostgreSQL with Docker Compose)

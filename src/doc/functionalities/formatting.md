@@ -30,3 +30,13 @@ Register via Spring auto-configuration.
 ### PetType Formatter
 Converts between PetType name (String) and PetType entity.
 → [PetTypeFormatter.java](../../main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java)
+
+## Tests
+
+→ [PetTypeFormatterTests.java](../../test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testPrint | PetType → String conversion |
+| shouldParse | String → PetType lookup |
+| shouldThrowParseException | Unknown type handling |

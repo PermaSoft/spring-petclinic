@@ -49,3 +49,20 @@ Exception messages include context for debugging:
 ### Validation Errors
 Handled via BindingResult, displayed on form:
 → [OwnerController.java:134-138](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (result.hasErrors)
+
+## Tests
+
+### Unit Tests
+→ [CrashControllerTests.java](../../test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testTriggerException | RuntimeException thrown with expected message |
+
+### Integration Tests
+→ [CrashControllerIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testTriggerExceptionJson | JSON error response (500, message, path) |
+| testTriggerExceptionHtml | Custom error.html rendered (not Whitelabel) |

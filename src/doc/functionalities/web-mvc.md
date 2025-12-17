@@ -47,3 +47,23 @@ Layout fragments for consistent header/footer.
 
 ### Configuration
 → [application.properties](../../main/resources/application.properties) (Thymeleaf settings)
+
+## Tests
+
+### Controller Tests (MockMvc)
+→ [OwnerControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java)
+→ [PetControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java)
+→ [VisitControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java)
+→ [VetControllerTests.java](../../test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java)
+
+| Aspect Tested | Examples |
+|---------------|----------|
+| GET/POST endpoints | testInitCreationForm, testProcessCreationForm |
+| Model attributes | testShowOwner (model contains owner) |
+| View resolution | andExpect(view().name("...")) |
+| Form validation | testProcessCreationFormHasErrors |
+| @ModelAttribute | testInitUpdateOwnerForm |
+| @InitBinder | Data binding security tested implicitly |
+
+### Integration Tests
+→ [PetClinicIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java) (testOwnerDetails - full HTTP request)

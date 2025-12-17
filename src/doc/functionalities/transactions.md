@@ -42,3 +42,18 @@ Saving Owner cascades to Pets, saving Pet cascades to Visits.
 Controller methods implicitly participate in transactions
 when calling repository methods.
 → [OwnerController.java:140](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (owners.save)
+
+## Tests
+
+→ [ClinicServiceTests.java](../../test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| shouldInsertOwner | @Transactional insert with auto-rollback |
+| shouldUpdateOwner | @Transactional update with auto-rollback |
+| shouldInsertPetIntoDatabaseAndGenerateId | Cascade transaction through Owner→Pet |
+| shouldUpdatePetName | @Transactional pet update |
+| shouldAddNewVisitForPet | Cascade transaction through Owner→Pet→Visit |
+
+All `@Transactional` test methods benefit from automatic rollback,
+ensuring test isolation without cleanup scripts.

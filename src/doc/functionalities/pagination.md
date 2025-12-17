@@ -40,3 +40,16 @@ Consistent across all paginated views (owners, vets).
 
 ### Repository Query
 → [OwnerRepository.java:45](../../main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) (findByLastNameStartingWith with Pageable)
+
+## Tests
+
+### Repository Pagination Tests
+→ [ClinicServiceTests.java](../../test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| shouldFindOwnersByLastName | Pageable query returns Page<Owner> |
+| shouldInsertOwner | TotalElements count verification |
+
+### Controller Pagination Tests
+→ [OwnerControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java) (testProcessFindFormByLastName - pagination model attributes)

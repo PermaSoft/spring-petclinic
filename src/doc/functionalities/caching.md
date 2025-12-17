@@ -40,3 +40,15 @@ Configured via Spring Boot auto-configuration.
 ### Monitoring
 JMX statistics enabled for cache monitoring via JConsole/VisualVM.
 → [CacheConfiguration.java:49-50](../../main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java) (setStatisticsEnabled)
+
+## Tests
+
+→ [PetClinicIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testFindAll | Cache hit on second call (vets.findAll) |
+
+### Database-Specific Cache Tests
+→ [MySqlIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java) (testFindAll)
+→ [PostgresIntegrationTests.java](../../test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java) (testFindAll)
