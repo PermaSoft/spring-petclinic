@@ -34,25 +34,63 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
 /**
- * Simple business object representing a pet.
+ * Domain entity representing a pet registered at the clinic.
+ * <p>
+ * A pet belongs to exactly one {@link Owner} and can have multiple {@link Visit}s
+ * over its lifetime. Pets are the subjects of veterinary care in the system.
+ * </p>
+ *
+ * <h2>Business Rules</h2>
+ * <ul>
+ *   <li><b>BR-PET-01:</b> Pet name must be unique within an owner's pets</li>
+ *   <li><b>BR-PET-02:</b> Birth date cannot be in the future</li>
+ *   <li><b>BR-PET-03:</b> Pet type is required (cat, dog, etc.)</li>
+ *   <li><b>BR-PET-04:</b> Deleting a pet cascades to all its visits</li>
+ * </ul>
+ *
+ * <h2>Use Cases</h2>
+ * <ul>
+ *   <li><b>UC-PET-01:</b> Add pet to owner - {@link PetController#processCreationForm}</li>
+ *   <li><b>UC-PET-02:</b> Edit pet details - {@link PetController#processUpdateForm}</li>
+ * </ul>
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Wick Dynex
+ * @see Owner
+ * @see Visit
+ * @see PetType
+ * @see PetValidator validates BR-PET-01, BR-PET-02, BR-PET-03
  */
 @Entity
 @Table(name = "pets")
 public class Pet extends NamedEntity {
 
+	/**
+	 * Pet's date of birth for age tracking and medical history.
+	 * <p><b>BR-PET-02:</b> Validated by {@link PetValidator} to prevent future dates.</p>
+	 */
 	@Column(name = "birth_date")
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate birthDate;
 
+	/**
+	 * Species/breed category (e.g., cat, dog, lizard).
+	 * <p><b>BR-PET-03:</b> Required field - validated by {@link PetValidator}.</p>
+	 */
 	@ManyToOne
 	@JoinColumn(name = "type_id")
 	private PetType type;
 
+	/**
+	 * Veterinary visit history for this pet.
+	 * <p>
+	 * <b>BR-PET-04:</b> Cascade ALL ensures visits are deleted with the pet.
+	 * EAGER fetch for displaying visit history on pet/owner views.
+	 * Ordered chronologically (oldest first) for timeline display.
+	 * </p>
+	 */
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinColumn(name = "pet_id")
 	@OrderBy("date ASC")

@@ -31,12 +31,32 @@ import jakarta.validation.Valid;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
+ * Web controller for {@link Visit} scheduling operations.
+ * <p>
+ * Handles creation of veterinary visits for a specific pet owned by an owner.
+ * Visit scheduling is the primary transactional operation in the clinic workflow.
+ * </p>
+ *
+ * <h2>Endpoints</h2>
+ * <ul>
+ *   <li>{@code GET /owners/{ownerId}/pets/{petId}/visits/new} - Display visit form</li>
+ *   <li>{@code POST /owners/{ownerId}/pets/{petId}/visits/new} - Schedule visit (UC-VIS-01)</li>
+ * </ul>
+ *
+ * <h2>Design Note</h2>
+ * Uses {@code @ModelAttribute} to pre-load owner, pet, and create new visit before
+ * request handling. This ensures fresh data and maintains object relationships
+ * without session scope.
+ *
  * @author Juergen Hoeller
  * @author Ken Krebs
  * @author Arjen Poutsma
  * @author Michael Isvy
  * @author Dave Syer
  * @author Wick Dynex
+ * @see Visit
+ * @see Pet
+ * @see Owner#addVisit(Integer, Visit)
  */
 @Controller
 class VisitController {
@@ -47,6 +67,10 @@ class VisitController {
 		this.owners = owners;
 	}
 
+	/**
+	 * Prevents ID tampering via form submission.
+	 * @see OwnerController#setAllowedFields(WebDataBinder)
+	 */
 	@InitBinder
 	public void setAllowedFields(WebDataBinder dataBinder) {
 		dataBinder.setDisallowedFields("id");

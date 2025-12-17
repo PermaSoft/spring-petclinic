@@ -35,7 +35,28 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Simple JavaBean domain object representing an owner.
+ * Domain entity representing a pet owner - the primary customer of the clinic.
+ * <p>
+ * An owner is a person who brings pets to the clinic for veterinary care.
+ * Owners are the main actors in the system, responsible for registering pets
+ * and scheduling visits.
+ * </p>
+ *
+ * <h2>Business Rules</h2>
+ * <ul>
+ *   <li><b>BR-OWN-01:</b> Telephone must be exactly 10 digits (no formatting)</li>
+ *   <li><b>BR-OWN-02:</b> Address and city are mandatory for contact purposes</li>
+ *   <li><b>BR-OWN-03:</b> Pet names must be unique within an owner's pets</li>
+ *   <li><b>BR-OWN-04:</b> Deleting an owner cascades to their pets and visits</li>
+ * </ul>
+ *
+ * <h2>Use Cases</h2>
+ * <ul>
+ *   <li><b>UC-OWN-01:</b> Register new owner - {@link OwnerController#processCreationForm}</li>
+ *   <li><b>UC-OWN-02:</b> Search owners by last name - {@link OwnerController#processFindForm}</li>
+ *   <li><b>UC-OWN-03:</b> Update owner contact info - {@link OwnerController#processUpdateOwnerForm}</li>
+ *   <li><b>UC-OWN-04:</b> View owner with pets and visits - {@link OwnerController#showOwner}</li>
+ * </ul>
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
@@ -43,24 +64,48 @@ import jakarta.validation.constraints.NotBlank;
  * @author Michael Isvy
  * @author Oliver Drotbohm
  * @author Wick Dynex
+ * @see Pet
+ * @see Visit
  */
 @Entity
 @Table(name = "owners")
 public class Owner extends Person {
 
+	/**
+	 * Street address for correspondence and home visits.
+	 * <p><b>BR-OWN-02:</b> Mandatory field.</p>
+	 */
 	@Column(name = "address")
 	@NotBlank
 	private String address;
 
+	/**
+	 * City for geographical grouping and correspondence.
+	 * <p><b>BR-OWN-02:</b> Mandatory field.</p>
+	 */
 	@Column(name = "city")
 	@NotBlank
 	private String city;
 
+	/**
+	 * Contact telephone number.
+	 * <p><b>BR-OWN-01:</b> Must be exactly 10 digits without formatting
+	 * (e.g., "6085551023" not "608-555-1023"). This simplifies validation
+	 * and storage while allowing flexible display formatting.</p>
+	 */
 	@Column(name = "telephone")
 	@NotBlank
 	@Pattern(regexp = "\\d{10}", message = "{telephone.invalid}")
 	private String telephone;
 
+	/**
+	 * Collection of pets belonging to this owner.
+	 * <p>
+	 * <b>BR-OWN-04:</b> Cascade ALL ensures pets are persisted/deleted with owner.
+	 * EAGER fetch loads pets with owner to display on owner details page.
+	 * Ordered alphabetically by name for consistent display.
+	 * </p>
+	 */
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinColumn(name = "owner_id")
 	@OrderBy("name")
@@ -90,10 +135,23 @@ public class Owner extends Person {
 		this.telephone = telephone;
 	}
 
+	/**
+	 * Returns all pets for this owner, sorted alphabetically by name.
+	 * @return unmodifiable view would be safer, but mutable for JPA compatibility
+	 */
 	public List<Pet> getPets() {
 		return this.pets;
 	}
 
+	/**
+	 * Associates a new pet with this owner.
+	 * <p>
+	 * <b>BR-OWN-03:</b> Only accepts pets that haven't been persisted yet (isNew).
+	 * Existing pets should be updated directly, not re-added. This prevents
+	 * duplicate associations and maintains collection integrity.
+	 * </p>
+	 * @param pet the new pet to add (must satisfy {@code pet.isNew() == true})
+	 */
 	public void addPet(Pet pet) {
 		if (pet.isNew()) {
 			getPets().add(pet);

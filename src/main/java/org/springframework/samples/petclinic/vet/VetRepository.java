@@ -25,31 +25,50 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collection;
 
 /**
- * Repository class for <code>Vet</code> domain objects All method names are compliant
- * with Spring Data naming conventions so this interface can easily be extended for Spring
- * Data. See:
- * https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.query-creation
+ * Spring Data repository for {@link Vet} read-only operations.
+ * <p>
+ * Provides cached access to veterinarian data. This is a read-only repository
+ * since vet data is reference data managed externally (no CRUD UI).
+ * </p>
+ *
+ * <h2>Caching (BR-VET-03)</h2>
+ * All methods are cached using the "vets" cache region. Vet data rarely changes,
+ * making it ideal for caching to reduce database load.
+ *
+ * <h2>Transactions</h2>
+ * Read-only transactions enable Hibernate optimizations (no dirty checking).
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Michael Isvy
+ * @see Vet
+ * @see org.springframework.samples.petclinic.system.CacheConfiguration
+ * @see <a href="https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.query-creation">Spring Data Query Methods</a>
  */
 public interface VetRepository extends Repository<Vet, Integer> {
 
 	/**
-	 * Retrieve all <code>Vet</code>s from the data store.
-	 * @return a <code>Collection</code> of <code>Vet</code>s
+	 * Retrieves all veterinarians for JSON API (UC-VET-02).
+	 * <p>
+	 * <b>BR-VET-03:</b> Results are cached. First call hits database,
+	 * subsequent calls return cached data.
+	 * </p>
+	 * @return all vets (never null)
+	 * @throws DataAccessException if database access fails
 	 */
 	@Transactional(readOnly = true)
 	@Cacheable("vets")
 	Collection<Vet> findAll() throws DataAccessException;
 
 	/**
-	 * Retrieve all <code>Vet</code>s from data store in Pages
-	 * @param pageable
-	 * @return
-	 * @throws DataAccessException
+	 * Retrieves paginated veterinarians for HTML view (UC-VET-01).
+	 * <p>
+	 * <b>BR-VET-03:</b> Results are cached per page parameters.
+	 * </p>
+	 * @param pageable pagination parameters
+	 * @return page of vets
+	 * @throws DataAccessException if database access fails
 	 */
 	@Transactional(readOnly = true)
 	@Cacheable("vets")

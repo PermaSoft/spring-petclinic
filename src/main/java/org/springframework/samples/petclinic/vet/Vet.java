@@ -33,17 +33,44 @@ import jakarta.persistence.Table;
 import jakarta.xml.bind.annotation.XmlElement;
 
 /**
- * Simple JavaBean domain object representing a veterinarian.
+ * Domain entity representing a veterinarian employed by the clinic.
+ * <p>
+ * Veterinarians are the service providers who treat pets. Each vet can have
+ * multiple specialties (e.g., radiology, surgery, dentistry) that indicate
+ * their areas of expertise.
+ * </p>
+ *
+ * <h2>Business Rules</h2>
+ * <ul>
+ *   <li><b>BR-VET-01:</b> A vet can have zero or more specialties</li>
+ *   <li><b>BR-VET-02:</b> Specialties are displayed alphabetically by name</li>
+ *   <li><b>BR-VET-03:</b> Vet list is cached for performance (read-only data)</li>
+ * </ul>
+ *
+ * <h2>Use Cases</h2>
+ * <ul>
+ *   <li><b>UC-VET-01:</b> Browse all vets - {@link VetController#showVetList}</li>
+ *   <li><b>UC-VET-02:</b> API: Get vets as JSON - {@link VetController#showResourcesVetList}</li>
+ * </ul>
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Arjen Poutsma
+ * @see Specialty
+ * @see VetRepository caching applied via {@link org.springframework.samples.petclinic.system.CacheConfiguration}
  */
 @Entity
 @Table(name = "vets")
 public class Vet extends Person {
 
+	/**
+	 * Areas of expertise for this veterinarian.
+	 * <p>
+	 * <b>BR-VET-01:</b> Many-to-many relationship allows flexible specialty assignment.
+	 * EAGER fetch ensures specialties are always available for display.
+	 * </p>
+	 */
 	@ManyToMany(fetch = FetchType.EAGER)
 	@JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"),
 			inverseJoinColumns = @JoinColumn(name = "specialty_id"))
@@ -56,6 +83,11 @@ public class Vet extends Person {
 		return this.specialties;
 	}
 
+	/**
+	 * Returns specialties sorted alphabetically for consistent display.
+	 * <p><b>BR-VET-02:</b> Alphabetical ordering provides predictable UI.</p>
+	 * @return sorted list of specialties (never null)
+	 */
 	@XmlElement
 	public List<Specialty> getSpecialties() {
 		return getSpecialtiesInternal().stream()

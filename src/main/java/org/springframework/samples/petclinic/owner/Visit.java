@@ -26,24 +26,52 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Simple JavaBean domain object representing a visit.
+ * Domain entity representing a veterinary visit for a pet.
+ * <p>
+ * A visit records a single appointment where a pet receives care at the clinic.
+ * Visits are the primary transactional records in the system, capturing the
+ * history of veterinary care for each pet.
+ * </p>
+ *
+ * <h2>Business Rules</h2>
+ * <ul>
+ *   <li><b>BR-VIS-01:</b> Visit description is mandatory (reason for visit)</li>
+ *   <li><b>BR-VIS-02:</b> New visits default to current date for convenience</li>
+ *   <li><b>BR-VIS-03:</b> Visit date can be adjusted for past or future appointments</li>
+ * </ul>
+ *
+ * <h2>Use Cases</h2>
+ * <ul>
+ *   <li><b>UC-VIS-01:</b> Schedule new visit - {@link VisitController#processNewVisitForm}</li>
+ * </ul>
  *
  * @author Ken Krebs
  * @author Dave Syer
+ * @see Pet
+ * @see Owner#addVisit(Integer, Visit)
  */
 @Entity
 @Table(name = "visits")
 public class Visit extends BaseEntity {
 
+	/**
+	 * Date of the veterinary appointment.
+	 * <p><b>BR-VIS-02/03:</b> Defaults to today but can be changed.</p>
+	 */
 	@Column(name = "visit_date")
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate date;
 
+	/**
+	 * Reason for the visit and/or treatment notes.
+	 * <p><b>BR-VIS-01:</b> Mandatory - captures why the pet was brought in.</p>
+	 */
 	@NotBlank
 	private String description;
 
 	/**
-	 * Creates a new instance of Visit for the current date
+	 * Creates a new visit defaulting to the current date.
+	 * <p><b>BR-VIS-02:</b> Most visits are scheduled for today, reducing form input.</p>
 	 */
 	public Visit() {
 		this.date = LocalDate.now();

@@ -22,16 +22,29 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
- * Repository class for <code>Owner</code> domain objects. All method names are compliant
- * with Spring Data naming conventions so this interface can easily be extended for Spring
- * Data. See:
- * https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.query-creation
+ * Spring Data JPA repository for {@link Owner} persistence operations.
+ * <p>
+ * Extends {@link JpaRepository} for standard CRUD operations plus custom query methods.
+ * Method names follow Spring Data naming conventions for automatic query generation.
+ * </p>
+ *
+ * <h2>Query Methods</h2>
+ * <ul>
+ *   <li>{@link #findByLastNameStartingWith} - Prefix search for owner lookup (UC-OWN-02)</li>
+ *   <li>{@link #findById} - Direct lookup by primary key</li>
+ *   <li>Inherited: save, delete, findAll, etc.</li>
+ * </ul>
+ *
+ * <h2>Cascade Behavior</h2>
+ * Saving an Owner cascades to associated Pets and Visits (BR-OWN-04).
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Michael Isvy
  * @author Wick Dynex
+ * @see Owner
+ * @see <a href="https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.query-creation">Spring Data Query Methods</a>
  */
 public interface OwnerRepository extends JpaRepository<Owner, Integer> {
 
