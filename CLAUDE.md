@@ -11,12 +11,16 @@ Product and supporting functionalities documented with business rules, use cases
 
 ---
 
-## Auto-commit requirement
+## Build, Test & Commit Workflow
 
-**IMPORTANT:** At the end of every task/prompt, you MUST commit all changes with a meaningful commit message that:
-- Summarizes what was changed
-- Explains why (based on the user's request)
-- Follows conventional commit practices
+**IMPORTANT:** At the end of every task/prompt that changes implementation, configuration, or technical files:
+
+1. **Build & Test**: Run `./gradlew build` to compile and run all tests
+2. **Fix Issues**: If build fails (formatting, tests, etc.), fix all issues
+3. **Commit**: Commit all changes (including fixes) with a meaningful message that:
+   - Summarizes what was changed
+   - Explains why (based on the user's request)
+   - Follows conventional commit practices
 
 This is a learning project - commits help track the evolution of changes and understand the reasoning behind each modification.
 

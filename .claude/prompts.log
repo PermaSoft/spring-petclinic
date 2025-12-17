@@ -45,3 +45,6 @@ Thank you.
 I get error when I build this application using Gradle, at the end of answering a result, you may, build and run the software.
 All feedback loops are good.
 
+=== 2025-12-17 22:42:36 ===
+Let me rephrase, at the end of answering a prompt, when you changed implemetation or configuration or technical files, you should run build and tests to correct issues, and then commit your answer and the fixes
+
