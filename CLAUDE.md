@@ -1,5 +1,9 @@
 # Claude Code Instructions for Spring PetClinic
 
+> **Partial Disclosure Pattern:** This file is an index. Each section below contains a brief description - only read the linked file when the topic is relevant to the current task. Linked files may themselves link to deeper details using the same pattern.
+
+---
+
 ## Auto-commit requirement
 
 **IMPORTANT:** At the end of every task/prompt, you MUST commit all changes with a meaningful commit message that:
