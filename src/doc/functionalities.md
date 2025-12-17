@@ -4,6 +4,25 @@
 
 ---
 
+## Documentation Structure
+
+### Product Functionality Files
+Each product functionality file should contain:
+- **Responsibilities**: What this functionality is accountable for
+- **Standards Applied**: Which supporting functionalities it must comply with (links)
+- **Use Cases**: User scenarios and acceptance criteria
+- **Business Rules**: Domain rules and constraints
+- **Implementation**: Pointers to code (code holds its own documentation for what/why)
+
+### Supporting Functionality Files
+Each supporting functionality file should contain:
+- **Purpose**: What cross-cutting concern it addresses
+- **Standards & Best Practices**: Links to Java/Spring/tool official documentation
+- **Project Guidelines**: How this standard is applied in this project
+- **Implementation**: Pointers to configuration and code
+
+---
+
 ## Product Functionalities
 
 ### Owner Management
