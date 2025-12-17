@@ -24,14 +24,37 @@ import org.springframework.context.annotation.Configuration;
 import javax.cache.configuration.MutableConfiguration;
 
 /**
- * Cache configuration intended for caches providing the JCache API. This configuration
- * creates the used cache for the application and enables statistics that become
- * accessible via JMX.
+ * JCache (JSR-107) configuration for application caching.
+ * <p>
+ * Implements caching support for the veterinarian directory (BR-VET-03).
+ * Uses Caffeine as the JCache provider (configured via dependencies).
+ * </p>
+ *
+ * <h2>Cache Regions</h2>
+ * <ul>
+ *   <li><b>vets:</b> Caches {@link org.springframework.samples.petclinic.vet.Vet} queries</li>
+ * </ul>
+ *
+ * <h2>Monitoring</h2>
+ * Statistics are enabled for JMX access, allowing cache hit/miss monitoring
+ * via tools like JConsole or VisualVM.
+ *
+ * @see org.springframework.samples.petclinic.vet.VetRepository
+ * @see <a href="https://docs.spring.io/spring-boot/reference/io/caching.html">Spring Boot Caching</a>
+ * @see <a href="https://github.com/ben-manes/caffeine">Caffeine Cache</a>
  */
 @Configuration(proxyBeanMethods = false)
 @EnableCaching
 class CacheConfiguration {
 
+	/**
+	 * Creates the "vets" cache region for veterinarian data.
+	 * <p>
+	 * <b>BR-VET-03:</b> Caches vet queries to reduce database load.
+	 * Vet data is read-only reference data, ideal for caching.
+	 * </p>
+	 * @return customizer that creates the vets cache
+	 */
 	@Bean
 	public JCacheManagerCustomizer petclinicCacheConfigurationCustomizer() {
 		return cm -> cm.createCache("vets", cacheConfiguration());

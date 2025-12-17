@@ -4,6 +4,13 @@
 
 ---
 
+## Application Functionalities
+
+Product and supporting functionalities documented with business rules, use cases, and links to implementation.
+→ [src/doc/functionalities.md](src/doc/functionalities.md)
+
+---
+
 ## Auto-commit requirement
 
 **IMPORTANT:** At the end of every task/prompt, you MUST commit all changes with a meaningful commit message that:

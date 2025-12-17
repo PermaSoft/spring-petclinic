@@ -11,43 +11,43 @@
 
 ## Standards Applied
 
-- Validation: → `src/doc/functionalities/validation.md`
-- Persistence: → `src/doc/functionalities/persistence.md`
-- Pagination: → `src/doc/functionalities/pagination.md`
-- Web MVC: → `src/doc/functionalities/web-mvc.md`
+- Validation: → [validation.md](validation.md)
+- Persistence: → [persistence.md](persistence.md)
+- Pagination: → [pagination.md](pagination.md)
+- Web MVC: → [web-mvc.md](web-mvc.md)
 
 ## Business Rules
 
 ### BR-OWN-01: Phone Format
 Telephone must be exactly 10 digits without formatting.
-→ `Owner.java:96` (@Pattern annotation)
+→ [Owner.java:96](../../main/java/org/springframework/samples/petclinic/owner/Owner.java) (@Pattern annotation)
 
 ### BR-OWN-02: Mandatory Contact Info
 Address and city are required fields.
-→ `Owner.java:78-88` (@NotBlank annotations)
+→ [Owner.java:78-88](../../main/java/org/springframework/samples/petclinic/owner/Owner.java) (@NotBlank annotations)
 
 ### BR-OWN-03: Unique Pet Names
 Pet names must be unique within an owner's pets.
-→ `Owner.java:146-159` (addPet method)
+→ [Owner.java:146-159](../../main/java/org/springframework/samples/petclinic/owner/Owner.java) (addPet method)
 
 ### BR-OWN-04: Cascade Delete
 Deleting an owner cascades to their pets and visits.
-→ `Owner.java:109-112` (CascadeType.ALL)
+→ [Owner.java:109-112](../../main/java/org/springframework/samples/petclinic/owner/Owner.java) (CascadeType.ALL)
 
 ## Use Cases
 
 ### UC-OWN-01: Register New Owner
 Create a new owner account with contact information.
-→ `OwnerController.java:133` (processCreationForm)
+→ [OwnerController.java:133](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (processCreationForm)
 
 ### UC-OWN-02: Search Owners
 Find owners by last name prefix with smart navigation.
-→ `OwnerController.java:171` (processFindForm)
+→ [OwnerController.java:171](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (processFindForm)
 
 ### UC-OWN-03: Update Owner
 Modify owner contact details (address, city, phone).
-→ `OwnerController.java:241` (processUpdateOwnerForm)
+→ [OwnerController.java:241](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (processUpdateOwnerForm)
 
 ### UC-OWN-04: View Owner Details
 Display owner profile with all pets and their visit history.
-→ `OwnerController.java:261` (showOwner)
+→ [OwnerController.java:261](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (showOwner)
