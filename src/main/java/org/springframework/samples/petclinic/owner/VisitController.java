@@ -33,20 +33,20 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 /**
  * Web controller for {@link Visit} scheduling operations.
  * <p>
- * Handles creation of veterinary visits for a specific pet owned by an owner.
- * Visit scheduling is the primary transactional operation in the clinic workflow.
+ * Handles creation of veterinary visits for a specific pet owned by an owner. Visit
+ * scheduling is the primary transactional operation in the clinic workflow.
  * </p>
  *
  * <h2>Endpoints</h2>
  * <ul>
- *   <li>{@code GET /owners/{ownerId}/pets/{petId}/visits/new} - Display visit form</li>
- *   <li>{@code POST /owners/{ownerId}/pets/{petId}/visits/new} - Schedule visit (UC-VIS-01)</li>
+ * <li>{@code GET /owners/{ownerId}/pets/{petId}/visits/new} - Display visit form</li>
+ * <li>{@code POST /owners/{ownerId}/pets/{petId}/visits/new} - Schedule visit
+ * (UC-VIS-01)</li>
  * </ul>
  *
- * <h2>Design Note</h2>
- * Uses {@code @ModelAttribute} to pre-load owner, pet, and create new visit before
- * request handling. This ensures fresh data and maintains object relationships
- * without session scope.
+ * <h2>Design Note</h2> Uses {@code @ModelAttribute} to pre-load owner, pet, and create
+ * new visit before request handling. This ensures fresh data and maintains object
+ * relationships without session scope.
  *
  * @author Juergen Hoeller
  * @author Ken Krebs

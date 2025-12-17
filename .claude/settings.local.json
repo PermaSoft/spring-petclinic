@@ -3,7 +3,20 @@
     "allow": [
       "Bash(chmod:*)",
       "Bash(git add:*)",
-      "Bash(git commit -m \"$(cat <<''EOF''\nAdd prompt logging hook for tracking AI interactions\n\nSet up Claude Code configuration to automatically log all prompts\nwith timestamps to .claude/prompts.log. This provides a history\nof AI interactions to understand why changes were made.\n\n- Add UserPromptSubmit hook in .claude/settings.json\n- Create log-prompt.sh script to capture prompts with datetime\n- Initialize prompts.log file for tracking history\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n)\")"
+      "Bash(git commit -m \"$(cat <<''EOF''\nAdd prompt logging hook for tracking AI interactions\n\nSet up Claude Code configuration to automatically log all prompts\nwith timestamps to .claude/prompts.log. This provides a history\nof AI interactions to understand why changes were made.\n\n- Add UserPromptSubmit hook in .claude/settings.json\n- Create log-prompt.sh script to capture prompts with datetime\n- Initialize prompts.log file for tracking history\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git commit:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(for file in functionalities/owners.md functionalities/pets.md functionalities/visits.md functionalities/vets.md functionalities/i18n.md functionalities/validation.md functionalities/caching.md functionalities/persistence.md functionalities/web-mvc.md functionalities/formatting.md functionalities/pagination.md functionalities/transactions.md functionalities/monitoring.md functionalities/frontend.md functionalities/logging.md functionalities/entity-model.md functionalities/exceptions.md functionalities/native-image.md functionalities/database-schema.md)",
+      "Bash(do)",
+      "Bash(if [ -f \"$file\" ])",
+      "Bash(then)",
+      "Bash(echo:*)",
+      "Bash(else)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(./gradlew build:*)",
+      "Bash(./gradlew format:*)"
     ]
   }
 }

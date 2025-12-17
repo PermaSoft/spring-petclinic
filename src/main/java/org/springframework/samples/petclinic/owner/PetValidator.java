@@ -22,25 +22,27 @@ import org.springframework.validation.Validator;
 /**
  * Spring {@link Validator} implementing pet business rules.
  * <p>
- * Custom validator used instead of Bean Validation annotations for complex rules
- * that require Java logic (e.g., conditional validation based on entity state).
+ * Custom validator used instead of Bean Validation annotations for complex rules that
+ * require Java logic (e.g., conditional validation based on entity state).
  * </p>
  *
  * <h2>Business Rules Validated</h2>
  * <ul>
- *   <li><b>BR-PET-01:</b> Pet name is required (unique check done in controller)</li>
- *   <li><b>BR-PET-02:</b> Birth date is required (future date check in controller)</li>
- *   <li><b>BR-PET-03:</b> Pet type is required for new pets</li>
+ * <li><b>BR-PET-01:</b> Pet name is required (unique check done in controller)</li>
+ * <li><b>BR-PET-02:</b> Birth date is required (future date check in controller)</li>
+ * <li><b>BR-PET-03:</b> Pet type is required for new pets</li>
  * </ul>
  *
- * <h2>Usage</h2>
- * Registered via {@code @InitBinder} in {@link PetController#initPetBinder}.
+ * <h2>Usage</h2> Registered via {@code @InitBinder} in
+ * {@link PetController#initPetBinder}.
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
  * @see Pet
  * @see PetController
- * @see <a href="https://docs.spring.io/spring-framework/reference/core/validation.html">Spring Validation</a>
+ * @see <a href=
+ * "https://docs.spring.io/spring-framework/reference/core/validation.html">Spring
+ * Validation</a>
  */
 public class PetValidator implements Validator {
 
@@ -51,12 +53,12 @@ public class PetValidator implements Validator {
 	 * <p>
 	 * Validates:
 	 * <ul>
-	 *   <li><b>name:</b> Required for all pets</li>
-	 *   <li><b>type:</b> Required for new pets only (existing pets retain type)</li>
-	 *   <li><b>birthDate:</b> Required for all pets</li>
+	 * <li><b>name:</b> Required for all pets</li>
+	 * <li><b>type:</b> Required for new pets only (existing pets retain type)</li>
+	 * <li><b>birthDate:</b> Required for all pets</li>
 	 * </ul>
-	 * Note: Duplicate name check (BR-PET-01) is handled in controller
-	 * as it requires owner context.
+	 * Note: Duplicate name check (BR-PET-01) is handled in controller as it requires
+	 * owner context.
 	 * </p>
 	 * @param obj the Pet to validate
 	 * @param errors accumulator for validation errors

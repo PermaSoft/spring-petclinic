@@ -26,21 +26,22 @@ import javax.cache.configuration.MutableConfiguration;
 /**
  * JCache (JSR-107) configuration for application caching.
  * <p>
- * Implements caching support for the veterinarian directory (BR-VET-03).
- * Uses Caffeine as the JCache provider (configured via dependencies).
+ * Implements caching support for the veterinarian directory (BR-VET-03). Uses Caffeine as
+ * the JCache provider (configured via dependencies).
  * </p>
  *
  * <h2>Cache Regions</h2>
  * <ul>
- *   <li><b>vets:</b> Caches {@link org.springframework.samples.petclinic.vet.Vet} queries</li>
+ * <li><b>vets:</b> Caches {@link org.springframework.samples.petclinic.vet.Vet}
+ * queries</li>
  * </ul>
  *
- * <h2>Monitoring</h2>
- * Statistics are enabled for JMX access, allowing cache hit/miss monitoring
- * via tools like JConsole or VisualVM.
+ * <h2>Monitoring</h2> Statistics are enabled for JMX access, allowing cache hit/miss
+ * monitoring via tools like JConsole or VisualVM.
  *
  * @see org.springframework.samples.petclinic.vet.VetRepository
- * @see <a href="https://docs.spring.io/spring-boot/reference/io/caching.html">Spring Boot Caching</a>
+ * @see <a href="https://docs.spring.io/spring-boot/reference/io/caching.html">Spring Boot
+ * Caching</a>
  * @see <a href="https://github.com/ben-manes/caffeine">Caffeine Cache</a>
  */
 @Configuration(proxyBeanMethods = false)
@@ -50,8 +51,8 @@ class CacheConfiguration {
 	/**
 	 * Creates the "vets" cache region for veterinarian data.
 	 * <p>
-	 * <b>BR-VET-03:</b> Caches vet queries to reduce database load.
-	 * Vet data is read-only reference data, ideal for caching.
+	 * <b>BR-VET-03:</b> Caches vet queries to reduce database load. Vet data is read-only
+	 * reference data, ideal for caching.
 	 * </p>
 	 * @return customizer that creates the vets cache
 	 */

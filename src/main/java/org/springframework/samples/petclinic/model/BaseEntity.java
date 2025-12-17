@@ -25,16 +25,16 @@ import jakarta.persistence.MappedSuperclass;
 /**
  * Abstract base class for all persistent domain entities.
  * <p>
- * Provides identity management with auto-generated primary key using database
- * IDENTITY strategy. All domain entities in the system inherit from this class
- * to ensure consistent identity handling.
+ * Provides identity management with auto-generated primary key using database IDENTITY
+ * strategy. All domain entities in the system inherit from this class to ensure
+ * consistent identity handling.
  * </p>
  *
  * <h2>Design Rationale</h2>
  * <ul>
- *   <li>Uses {@code Integer} for ID to support null checks via {@link #isNew()}</li>
- *   <li>IDENTITY strategy delegates ID generation to the database for portability</li>
- *   <li>Implements {@link Serializable} for session replication and caching</li>
+ * <li>Uses {@code Integer} for ID to support null checks via {@link #isNew()}</li>
+ * <li>IDENTITY strategy delegates ID generation to the database for portability</li>
+ * <li>Implements {@link Serializable} for session replication and caching</li>
  * </ul>
  *
  * @author Ken Krebs
@@ -46,7 +46,8 @@ import jakarta.persistence.MappedSuperclass;
 public class BaseEntity implements Serializable {
 
 	/**
-	 * Unique identifier for this entity. Null indicates a transient (not yet persisted) entity.
+	 * Unique identifier for this entity. Null indicates a transient (not yet persisted)
+	 * entity.
 	 */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -63,9 +64,9 @@ public class BaseEntity implements Serializable {
 	/**
 	 * Determines if this entity has been persisted to the database.
 	 * <p>
-	 * Used by controllers and services to distinguish between create (POST) and
-	 * update (PUT) operations. A new entity will trigger INSERT, while an existing
-	 * entity triggers UPDATE.
+	 * Used by controllers and services to distinguish between create (POST) and update
+	 * (PUT) operations. A new entity will trigger INSERT, while an existing entity
+	 * triggers UPDATE.
 	 * </p>
 	 * @return {@code true} if the entity has not yet been persisted (id is null)
 	 */

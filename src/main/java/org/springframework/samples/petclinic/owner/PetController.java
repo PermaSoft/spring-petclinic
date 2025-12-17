@@ -40,20 +40,21 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 /**
  * Web controller for {@link Pet} management operations.
  * <p>
- * Handles pet creation and editing within the context of an owner.
- * All endpoints are scoped to a specific owner via the {ownerId} path variable.
+ * Handles pet creation and editing within the context of an owner. All endpoints are
+ * scoped to a specific owner via the {ownerId} path variable.
  * </p>
  *
  * <h2>Endpoints</h2>
  * <ul>
- *   <li>{@code GET /owners/{ownerId}/pets/new} - Display pet creation form</li>
- *   <li>{@code POST /owners/{ownerId}/pets/new} - Process pet creation (UC-PET-01)</li>
- *   <li>{@code GET /owners/{ownerId}/pets/{petId}/edit} - Display pet edit form</li>
- *   <li>{@code POST /owners/{ownerId}/pets/{petId}/edit} - Process pet update (UC-PET-02)</li>
+ * <li>{@code GET /owners/{ownerId}/pets/new} - Display pet creation form</li>
+ * <li>{@code POST /owners/{ownerId}/pets/new} - Process pet creation (UC-PET-01)</li>
+ * <li>{@code GET /owners/{ownerId}/pets/{petId}/edit} - Display pet edit form</li>
+ * <li>{@code POST /owners/{ownerId}/pets/{petId}/edit} - Process pet update
+ * (UC-PET-02)</li>
  * </ul>
  *
- * <h2>Validation</h2>
- * Uses custom {@link PetValidator} for business rules (BR-PET-01, BR-PET-02, BR-PET-03).
+ * <h2>Validation</h2> Uses custom {@link PetValidator} for business rules (BR-PET-01,
+ * BR-PET-02, BR-PET-03).
  *
  * @author Juergen Hoeller
  * @author Ken Krebs

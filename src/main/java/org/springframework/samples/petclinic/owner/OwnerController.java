@@ -41,23 +41,23 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 /**
  * Web controller for {@link Owner} management operations.
  * <p>
- * Handles all HTTP requests related to creating, searching, viewing, and updating
- * pet owners. This is the primary entry point for customer management in the clinic.
+ * Handles all HTTP requests related to creating, searching, viewing, and updating pet
+ * owners. This is the primary entry point for customer management in the clinic.
  * </p>
  *
  * <h2>Endpoints</h2>
  * <ul>
- *   <li>{@code GET /owners/new} - Display owner creation form</li>
- *   <li>{@code POST /owners/new} - Process owner creation (UC-OWN-01)</li>
- *   <li>{@code GET /owners/find} - Display owner search form</li>
- *   <li>{@code GET /owners} - Search owners by last name (UC-OWN-02)</li>
- *   <li>{@code GET /owners/{id}} - View owner details with pets (UC-OWN-04)</li>
- *   <li>{@code GET /owners/{id}/edit} - Display owner edit form</li>
- *   <li>{@code POST /owners/{id}/edit} - Process owner update (UC-OWN-03)</li>
+ * <li>{@code GET /owners/new} - Display owner creation form</li>
+ * <li>{@code POST /owners/new} - Process owner creation (UC-OWN-01)</li>
+ * <li>{@code GET /owners/find} - Display owner search form</li>
+ * <li>{@code GET /owners} - Search owners by last name (UC-OWN-02)</li>
+ * <li>{@code GET /owners/{id}} - View owner details with pets (UC-OWN-04)</li>
+ * <li>{@code GET /owners/{id}/edit} - Display owner edit form</li>
+ * <li>{@code POST /owners/{id}/edit} - Process owner update (UC-OWN-03)</li>
  * </ul>
  *
- * <h2>Security</h2>
- * Uses {@link WebDataBinder} to prevent ID tampering via form submission.
+ * <h2>Security</h2> Uses {@link WebDataBinder} to prevent ID tampering via form
+ * submission.
  *
  * @author Juergen Hoeller
  * @author Ken Krebs
@@ -81,10 +81,11 @@ class OwnerController {
 	/**
 	 * Configures data binding to prevent malicious ID injection.
 	 * <p>
-	 * The 'id' field is disallowed to prevent attackers from overwriting
-	 * other owners' data by manipulating form hidden fields.
+	 * The 'id' field is disallowed to prevent attackers from overwriting other owners'
+	 * data by manipulating form hidden fields.
 	 * </p>
-	 * @see <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP - Mass Assignment</a>
+	 * @see <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP -
+	 * Mass Assignment</a>
 	 */
 	@InitBinder
 	public void setAllowedFields(WebDataBinder dataBinder) {
@@ -94,8 +95,8 @@ class OwnerController {
 	/**
 	 * Loads the owner for requests that include {ownerId} in the path.
 	 * <p>
-	 * Spring MVC calls this before handler methods to pre-populate the model.
-	 * Returns a new Owner for creation forms (no ID), or fetches existing owner.
+	 * Spring MVC calls this before handler methods to pre-populate the model. Returns a
+	 * new Owner for creation forms (no ID), or fetches existing owner.
 	 * </p>
 	 * @param ownerId path variable, null for creation forms
 	 * @return Owner instance (new or from database)
@@ -121,9 +122,9 @@ class OwnerController {
 	/**
 	 * Processes owner registration (UC-OWN-01).
 	 * <p>
-	 * Validates owner data against business rules (BR-OWN-01, BR-OWN-02) via
-	 * Bean Validation annotations on {@link Owner}. On success, persists the
-	 * owner and redirects to their detail page.
+	 * Validates owner data against business rules (BR-OWN-01, BR-OWN-02) via Bean
+	 * Validation annotations on {@link Owner}. On success, persists the owner and
+	 * redirects to their detail page.
 	 * </p>
 	 * @param owner populated from form submission
 	 * @param result validation errors
@@ -156,9 +157,9 @@ class OwnerController {
 	 * <p>
 	 * Implements smart navigation:
 	 * <ul>
-	 *   <li>No matches: returns to search form with error message</li>
-	 *   <li>Single match: redirects directly to owner details</li>
-	 *   <li>Multiple matches: displays paginated list</li>
+	 * <li>No matches: returns to search form with error message</li>
+	 * <li>Single match: redirects directly to owner details</li>
+	 * <li>Multiple matches: displays paginated list</li>
 	 * </ul>
 	 * Empty search returns all owners (useful for browsing).
 	 * </p>
@@ -210,8 +211,8 @@ class OwnerController {
 	/**
 	 * Executes paginated search for owners by last name prefix.
 	 * <p>
-	 * Page size of 5 balances usability with performance.
-	 * Case-insensitive prefix matching via repository query.
+	 * Page size of 5 balances usability with performance. Case-insensitive prefix
+	 * matching via repository query.
 	 * </p>
 	 */
 	private Page<Owner> findPaginatedForOwnersLastName(int page, String lastname) {

@@ -35,22 +35,23 @@ import jakarta.xml.bind.annotation.XmlElement;
 /**
  * Domain entity representing a veterinarian employed by the clinic.
  * <p>
- * Veterinarians are the service providers who treat pets. Each vet can have
- * multiple specialties (e.g., radiology, surgery, dentistry) that indicate
- * their areas of expertise.
+ * Veterinarians are the service providers who treat pets. Each vet can have multiple
+ * specialties (e.g., radiology, surgery, dentistry) that indicate their areas of
+ * expertise.
  * </p>
  *
  * <h2>Business Rules</h2>
  * <ul>
- *   <li><b>BR-VET-01:</b> A vet can have zero or more specialties</li>
- *   <li><b>BR-VET-02:</b> Specialties are displayed alphabetically by name</li>
- *   <li><b>BR-VET-03:</b> Vet list is cached for performance (read-only data)</li>
+ * <li><b>BR-VET-01:</b> A vet can have zero or more specialties</li>
+ * <li><b>BR-VET-02:</b> Specialties are displayed alphabetically by name</li>
+ * <li><b>BR-VET-03:</b> Vet list is cached for performance (read-only data)</li>
  * </ul>
  *
  * <h2>Use Cases</h2>
  * <ul>
- *   <li><b>UC-VET-01:</b> Browse all vets - {@link VetController#showVetList}</li>
- *   <li><b>UC-VET-02:</b> API: Get vets as JSON - {@link VetController#showResourcesVetList}</li>
+ * <li><b>UC-VET-01:</b> Browse all vets - {@link VetController#showVetList}</li>
+ * <li><b>UC-VET-02:</b> API: Get vets as JSON -
+ * {@link VetController#showResourcesVetList}</li>
  * </ul>
  *
  * @author Ken Krebs
@@ -58,7 +59,8 @@ import jakarta.xml.bind.annotation.XmlElement;
  * @author Sam Brannen
  * @author Arjen Poutsma
  * @see Specialty
- * @see VetRepository caching applied via {@link org.springframework.samples.petclinic.system.CacheConfiguration}
+ * @see VetRepository caching applied via
+ * {@link org.springframework.samples.petclinic.system.CacheConfiguration}
  */
 @Entity
 @Table(name = "vets")
@@ -85,7 +87,9 @@ public class Vet extends Person {
 
 	/**
 	 * Returns specialties sorted alphabetically for consistent display.
-	 * <p><b>BR-VET-02:</b> Alphabetical ordering provides predictable UI.</p>
+	 * <p>
+	 * <b>BR-VET-02:</b> Alphabetical ordering provides predictable UI.
+	 * </p>
 	 * @return sorted list of specialties (never null)
 	 */
 	@XmlElement

@@ -29,21 +29,20 @@ import org.springframework.web.bind.annotation.ResponseBody;
 /**
  * Web controller for veterinarian directory operations.
  * <p>
- * Provides read-only access to the clinic's veterinarian roster.
- * Supports both HTML (paginated) and JSON (full list) representations.
+ * Provides read-only access to the clinic's veterinarian roster. Supports both HTML
+ * (paginated) and JSON (full list) representations.
  * </p>
  *
  * <h2>Endpoints</h2>
  * <ul>
- *   <li>{@code GET /vets.html} - Paginated HTML view (UC-VET-01)</li>
- *   <li>{@code GET /vets} - Full JSON list for API consumers (UC-VET-02)</li>
+ * <li>{@code GET /vets.html} - Paginated HTML view (UC-VET-01)</li>
+ * <li>{@code GET /vets} - Full JSON list for API consumers (UC-VET-02)</li>
  * </ul>
  *
- * <h2>Performance</h2>
- * Vet data is cached at the repository layer (BR-VET-03).
+ * <h2>Performance</h2> Vet data is cached at the repository layer (BR-VET-03).
+ *
  * @see VetRepository
  * @see org.springframework.samples.petclinic.system.CacheConfiguration
- *
  * @author Juergen Hoeller
  * @author Mark Fisher
  * @author Ken Krebs
@@ -63,8 +62,8 @@ class VetController {
 	/**
 	 * Displays paginated HTML view of veterinarians (UC-VET-01).
 	 * <p>
-	 * Uses {@link Vets} wrapper for simpler XML marshalling compatibility.
-	 * Page size is 5 vets per page for consistent UX with owner search.
+	 * Uses {@link Vets} wrapper for simpler XML marshalling compatibility. Page size is 5
+	 * vets per page for consistent UX with owner search.
 	 * </p>
 	 * @param page 1-based page number
 	 * @param model view model for Thymeleaf
@@ -93,8 +92,8 @@ class VetController {
 	}
 
 	/**
-	 * Executes paginated query for vets.
-	 * Page size matches owner listing for consistent UX.
+	 * Executes paginated query for vets. Page size matches owner listing for consistent
+	 * UX.
 	 */
 	private Page<Vet> findPaginated(int page) {
 		int pageSize = 5;
@@ -105,8 +104,8 @@ class VetController {
 	/**
 	 * REST endpoint returning all vets as JSON (UC-VET-02).
 	 * <p>
-	 * Uses {@link Vets} wrapper for simpler JSON serialization.
-	 * Returns full list (no pagination) for API consumers who need complete data.
+	 * Uses {@link Vets} wrapper for simpler JSON serialization. Returns full list (no
+	 * pagination) for API consumers who need complete data.
 	 * </p>
 	 * @return Vets wrapper containing all veterinarians
 	 */

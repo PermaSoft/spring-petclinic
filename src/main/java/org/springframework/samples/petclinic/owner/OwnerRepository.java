@@ -30,13 +30,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
  *
  * <h2>Query Methods</h2>
  * <ul>
- *   <li>{@link #findByLastNameStartingWith} - Prefix search for owner lookup (UC-OWN-02)</li>
- *   <li>{@link #findById} - Direct lookup by primary key</li>
- *   <li>Inherited: save, delete, findAll, etc.</li>
+ * <li>{@link #findByLastNameStartingWith} - Prefix search for owner lookup
+ * (UC-OWN-02)</li>
+ * <li>{@link #findById} - Direct lookup by primary key</li>
+ * <li>Inherited: save, delete, findAll, etc.</li>
  * </ul>
  *
- * <h2>Cascade Behavior</h2>
- * Saving an Owner cascades to associated Pets and Visits (BR-OWN-04).
+ * <h2>Cascade Behavior</h2> Saving an Owner cascades to associated Pets and Visits
+ * (BR-OWN-04).
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
@@ -44,7 +45,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * @author Michael Isvy
  * @author Wick Dynex
  * @see Owner
- * @see <a href="https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.query-creation">Spring Data Query Methods</a>
+ * @see <a href=
+ * "https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.query-creation">Spring
+ * Data Query Methods</a>
  */
 public interface OwnerRepository extends JpaRepository<Owner, Integer> {
 
