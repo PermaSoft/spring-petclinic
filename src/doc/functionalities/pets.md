@@ -53,3 +53,25 @@ Defined in database, default types:
 - cat, dog, lizard, snake, bird, hamster
 → [data.sql](../../main/resources/db/h2/data.sql) (pet type seed data)
 → [PetTypeRepository.java](../../main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java) (findPetTypes query)
+
+## Tests
+
+### Controller Tests
+→ [PetControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testProcessCreationFormSuccess | UC-PET-01 happy path |
+| testProcessCreationFormHasErrors | UC-PET-01 validation errors |
+| testProcessUpdateFormSuccess | UC-PET-02 happy path |
+| testProcessUpdateFormHasErrors | UC-PET-02 validation errors |
+
+### Validator Tests
+→ [PetValidatorTests.java](../../test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testValidateNameRequired | BR-PET-01 name required |
+| testValidateDuplicatePetName | BR-PET-01 unique name per owner |
+| testValidateFutureBirthDate | BR-PET-02 no future dates |
+| testValidateTypeRequired | BR-PET-03 type required |

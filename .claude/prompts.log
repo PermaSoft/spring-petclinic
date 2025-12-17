@@ -2,3 +2,35 @@
 # This file tracks all prompts submitted to Claude Code for this project
 # Format: === TIMESTAMP === followed by the prompt text
 
+=== 2025-12-17 17:04:43 ===
+I want you to always use the partial disclosure pattern you use in skills for all subjects and any memory files starting with CLAUDE.md, can you please state it at the begining of CLAUDE.md ?
+By the way, tell me if it is doable for you to see CLAUDE.md as an index for all instructions on functionnality, acrhitecture, guideline, etc. ?
+And what would you adapt in CLAUDE.md so you do it efficiently (without reading file not needed to answer a prompt) ?
+
+=== 2025-12-17 17:13:18 ===
+Can you add in prompt log, the questions you ask and the answer I give (expect for tool permissions) ?
+
+=== 2025-12-17 20:33:31 ===
+Peux tu décrire les fonctionnalités de l'applications d'un fichier /src/doc/functionnalities.md qui ne contiendra que le pattern de "partial disclosure" pour pointer sur des fichiers qui détaillerons ces fonctionnalités.
+Les fonctionnalités du produit peuvent décrire ou caractériser le produit ou supporter le produit, lui permettre de fonctionner (authentification, politique de logs, de gestion d'erreurs, etc.).
+
+=== 2025-12-17 21:49:08 ===
+functionnality files should describe the responsibilities and standard they need to apply from other supporting functionnalities or from elsewhre
+It shall also list use cases and business rules, but then point to code and code shall hold its own documentation to explain what and why (if possible)
+For supporting functionnalities, you should point to Java, spring or tool best practices and development guidelines
+
+=== 2025-12-17 21:51:10 ===
+Use cases and business rules are documented by their implementation's documentation, so they have a title, a short description and a link to their implementation. So the implementation shall be empty
+
+=== 2025-12-17 21:54:49 ===
+Can you update the code so it does document itself ? for code, bu also for almost any file in this project.
+
+=== 2025-12-17 22:11:48 ===
+Can you create the missing intermediate functionnality files ?
+
+=== 2025-12-17 22:15:45 ===
+Does frontedn fucntionnalities are included ? like design system, if any, storybook, if any, etc. ?
+
+=== 2025-12-17 22:24:06 ===
+dnas les documentatin sur les fonctionnalité, on a un lien vers le codes, mais il faudrait aussi un lien vers le ou les cas de tests associés.
+

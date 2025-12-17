@@ -43,3 +43,13 @@ Visits are ordered chronologically (oldest first) for timeline display.
 
 Visits are owned by pets, not directly by owners.
 → [Owner.java:164-174](../../main/java/org/springframework/samples/petclinic/owner/Owner.java) (addVisit delegates to Pet)
+
+## Tests
+
+→ [VisitControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testInitNewVisitForm | UC-VIS-01 form initialization |
+| testProcessNewVisitFormSuccess | UC-VIS-01 happy path |
+| testProcessNewVisitFormHasErrors | UC-VIS-01, BR-VIS-01 validation |

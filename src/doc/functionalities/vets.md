@@ -47,3 +47,12 @@ Defined in database, default specialties:
 - radiology, surgery, dentistry
 → [data.sql](../../main/resources/db/h2/data.sql) (specialty seed data)
 → [Specialty.java](../../main/java/org/springframework/samples/petclinic/vet/Specialty.java) (NamedEntity subclass)
+
+## Tests
+
+→ [VetControllerTests.java](../../test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testShowVetListHtml | UC-VET-01 HTML view |
+| testShowResourcesVetList | UC-VET-02 JSON API |

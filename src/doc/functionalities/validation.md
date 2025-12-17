@@ -46,3 +46,20 @@ Validation errors displayed via Thymeleaf templates:
 
 ### Visit Validation
 - BR-VIS-01: Required description → `@NotBlank`
+
+## Tests
+
+### Pet Validator Tests
+→ [PetValidatorTests.java](../../test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testValidateNameRequired | Name cannot be empty |
+| testValidateDuplicatePetName | BR-PET-01 unique name per owner |
+| testValidateFutureBirthDate | BR-PET-02 no future dates |
+| testValidateTypeRequired | BR-PET-03 type required |
+
+### Controller Validation Tests
+→ [OwnerControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java) (testProcessCreationFormHasErrors)
+→ [PetControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java) (testProcessCreationFormHasErrors)
+→ [VisitControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java) (testProcessNewVisitFormHasErrors)

@@ -51,3 +51,18 @@ Modify owner contact details (address, city, phone).
 ### UC-OWN-04: View Owner Details
 Display owner profile with all pets and their visit history.
 → [OwnerController.java:261](../../main/java/org/springframework/samples/petclinic/owner/OwnerController.java) (showOwner)
+
+## Tests
+
+→ [OwnerControllerTests.java](../../test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java)
+
+| Test Method | Validates |
+|-------------|-----------|
+| testProcessCreationFormSuccess | UC-OWN-01 happy path |
+| testProcessCreationFormHasErrors | UC-OWN-01, BR-OWN-01/02 validation |
+| testProcessFindFormSuccess | UC-OWN-02 all owners |
+| testProcessFindFormByLastName | UC-OWN-02 filtered search |
+| testProcessFindFormNoOwnersFound | UC-OWN-02 empty result |
+| testProcessUpdateOwnerFormSuccess | UC-OWN-03 happy path |
+| testProcessUpdateOwnerFormHasErrors | UC-OWN-03 validation |
+| testShowOwner | UC-OWN-04 detail view |
