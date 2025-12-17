@@ -127,9 +127,22 @@ class PetController {
 	public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result,
 			RedirectAttributes redirectAttributes) {
 
-		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null)
+		// BR-PET-01: Check duplicate name
+		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null) {
 			result.rejectValue("name", "duplicate", "already exists");
+		}
 
+		// BR-PET-05: Check duplicate type - owners cannot have multiple pets of the same
+		// type
+		if (pet.getType() != null && owner.getPets()
+			.stream()
+			.filter(p -> !p.isNew())
+			.anyMatch(p -> p.getType() != null && p.getType().getId().equals(pet.getType().getId()))) {
+			result.rejectValue("type", "duplicateType", new Object[] { pet.getType().getName() },
+					"You already have this type of pet");
+		}
+
+		// BR-PET-02: Check future birth date
 		LocalDate currentDate = LocalDate.now();
 		if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
 			result.rejectValue("birthDate", "typeMismatch.birthDate");
@@ -156,7 +169,7 @@ class PetController {
 
 		String petName = pet.getName();
 
-		// checking if the pet name already exists for the owner
+		// BR-PET-01: Check if the pet name already exists for the owner
 		if (StringUtils.hasText(petName)) {
 			Pet existingPet = owner.getPet(petName, false);
 			if (existingPet != null && !Objects.equals(existingPet.getId(), pet.getId())) {
@@ -164,6 +177,17 @@ class PetController {
 			}
 		}
 
+		// BR-PET-05: Check duplicate type - cannot change to a type the owner already has
+		if (pet.getType() != null && owner.getPets()
+			.stream()
+			.filter(p -> !p.isNew())
+			.filter(p -> !Objects.equals(p.getId(), pet.getId()))
+			.anyMatch(p -> p.getType() != null && p.getType().getId().equals(pet.getType().getId()))) {
+			result.rejectValue("type", "duplicateType", new Object[] { pet.getType().getName() },
+					"You already have this type of pet");
+		}
+
+		// BR-PET-02: Check future birth date
 		LocalDate currentDate = LocalDate.now();
 		if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
 			result.rejectValue("birthDate", "typeMismatch.birthDate");

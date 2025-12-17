@@ -66,20 +66,31 @@ class PetControllerTests {
 
 	@BeforeEach
 	void setup() {
+		PetType hamster = new PetType();
+		hamster.setId(3);
+		hamster.setName("hamster");
+
+		PetType dog = new PetType();
+		dog.setId(2);
+		dog.setName("dog");
+
 		PetType cat = new PetType();
-		cat.setId(3);
-		cat.setName("hamster");
-		given(this.types.findPetTypes()).willReturn(List.of(cat));
+		cat.setId(1);
+		cat.setName("cat");
+
+		given(this.types.findPetTypes()).willReturn(List.of(hamster, dog, cat));
 
 		Owner owner = new Owner();
 		Pet pet = new Pet();
-		Pet dog = new Pet();
+		Pet dogPet = new Pet();
 		owner.addPet(pet);
-		owner.addPet(dog);
+		owner.addPet(dogPet);
 		pet.setId(TEST_PET_ID);
-		dog.setId(TEST_PET_ID + 1);
 		pet.setName("petty");
-		dog.setName("doggy");
+		pet.setType(hamster);
+		dogPet.setId(TEST_PET_ID + 1);
+		dogPet.setName("doggy");
+		dogPet.setType(dog);
 		given(this.owners.findById(TEST_OWNER_ID)).willReturn(Optional.of(owner));
 	}
 
@@ -93,9 +104,10 @@ class PetControllerTests {
 
 	@Test
 	void testProcessCreationFormSuccess() throws Exception {
+		// Owner already has hamster and dog, so use cat which is available
 		mockMvc
 			.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
-				.param("type", "hamster")
+				.param("type", "cat")
 				.param("birthDate", "2015-02-12"))
 			.andExpect(status().is3xxRedirection())
 			.andExpect(view().name("redirect:/owners/{ownerId}"));
@@ -160,6 +172,21 @@ class PetControllerTests {
 		}
 
 		@Test
+		void testProcessCreationFormWithDuplicateType() throws Exception {
+			// BR-PET-05: Owner already has a hamster (from setup), cannot add another
+			mockMvc
+				.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+					.param("type", "hamster")
+					.param("birthDate", "2015-02-12"))
+				.andExpect(model().attributeHasNoErrors("owner"))
+				.andExpect(model().attributeHasErrors("pet"))
+				.andExpect(model().attributeHasFieldErrors("pet", "type"))
+				.andExpect(model().attributeHasFieldErrorCode("pet", "type", "duplicateType"))
+				.andExpect(status().isOk())
+				.andExpect(view().name("pets/createOrUpdatePetForm"));
+		}
+
+		@Test
 		void testInitUpdateForm() throws Exception {
 			mockMvc.perform(get("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID))
 				.andExpect(status().isOk())
@@ -203,6 +230,21 @@ class PetControllerTests {
 				.andExpect(model().attributeHasErrors("pet"))
 				.andExpect(model().attributeHasFieldErrors("pet", "name"))
 				.andExpect(model().attributeHasFieldErrorCode("pet", "name", "required"))
+				.andExpect(view().name("pets/createOrUpdatePetForm"));
+		}
+
+		@Test
+		void testProcessUpdateFormWithDuplicateType() throws Exception {
+			// BR-PET-05: Editing pet (hamster) to change type to dog - but owner already
+			// has a dog
+			mockMvc
+				.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "petty")
+					.param("type", "dog")
+					.param("birthDate", "2015-02-12"))
+				.andExpect(model().attributeHasNoErrors("owner"))
+				.andExpect(model().attributeHasErrors("pet"))
+				.andExpect(model().attributeHasFieldErrors("pet", "type"))
+				.andExpect(model().attributeHasFieldErrorCode("pet", "type", "duplicateType"))
 				.andExpect(view().name("pets/createOrUpdatePetForm"));
 		}
 
