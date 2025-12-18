@@ -37,6 +37,10 @@ Every pet must have a type (cat, dog, etc.).
 Deleting a pet removes all its visits.
 → [Pet.java:94-97](../../main/java/org/springframework/samples/petclinic/owner/Pet.java) (CascadeType.ALL on visits)
 
+### BR-PET-05: One Pet Per Type
+Owners cannot add a new pet of a type they already have. Existing duplicate types are grandfathered (legal).
+→ [PetController.java:135-144](../../main/java/org/springframework/samples/petclinic/owner/PetController.java) (duplicate type check)
+
 ## Use Cases
 
 ### UC-PET-01: Add Pet to Owner
@@ -63,6 +67,7 @@ Defined in database, default types:
 |-------------|-----------|
 | testProcessCreationFormSuccess | UC-PET-01 happy path |
 | testProcessCreationFormHasErrors | UC-PET-01 validation errors |
+| testProcessCreationFormWithDuplicateType | BR-PET-05 one pet per type |
 | testProcessUpdateFormSuccess | UC-PET-02 happy path |
 | testProcessUpdateFormHasErrors | UC-PET-02 validation errors |
 

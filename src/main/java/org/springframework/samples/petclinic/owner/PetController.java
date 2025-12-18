@@ -127,8 +127,21 @@ class PetController {
 	public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result,
 			RedirectAttributes redirectAttributes) {
 
-		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null)
+		// BR-PET-01: Check for duplicate pet name within owner
+		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null) {
 			result.rejectValue("name", "duplicate", "already exists");
+		}
+
+		// BR-PET-05: Check for duplicate pet type within owner (one pet per type)
+		if (pet.isNew() && pet.getType() != null) {
+			boolean hasSameType = owner.getPets()
+				.stream()
+				.filter(p -> !p.isNew())
+				.anyMatch(p -> p.getType() != null && p.getType().getId().equals(pet.getType().getId()));
+			if (hasSameType) {
+				result.rejectValue("type", "duplicateType", "owner already has a pet of this type");
+			}
+		}
 
 		LocalDate currentDate = LocalDate.now();
 		if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
