@@ -17,7 +17,7 @@ Product and supporting functionalities documented with business rules, use cases
 
 1. **Build & Test**: Run `./gradlew build` to compile and run all tests
 2. **Fix Issues**: If build fails (formatting, tests, etc.), fix all issues
-3. **Commit**: Commit all changes (including fixes) with a meaningful message that:
+3. **Commit**: Commit all changes (including fixes and `.claude/prompts.log`) with a meaningful message that:
    - Summarizes what was changed
    - Explains why (based on the user's request)
    - Follows conventional commit practices

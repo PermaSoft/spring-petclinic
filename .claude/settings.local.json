@@ -16,7 +16,9 @@
       "Bash(fi)",
       "Bash(done)",
       "Bash(./gradlew build:*)",
-      "Bash(./gradlew format:*)"
+      "Bash(./gradlew format:*)",
+      "Bash(curl:*)",
+      "Bash(cat:*)"
     ]
   }
 }
